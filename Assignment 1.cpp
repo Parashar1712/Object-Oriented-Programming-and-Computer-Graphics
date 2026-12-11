@@ -1,10 +1,11 @@
 #include <iostream>
+#include <iomanip>
 #include <string>
-
 
 using namespace std;
 
-class BankAccount {
+class BankAccount
+{
 private:
     // Information hiding: private members cannot be accessed directly outside the class
     int accountNumber;
@@ -13,34 +14,46 @@ private:
 
 public:
     // Constructor to initialize the account safely
-    BankAccount(int accNum, const string& name, double initialBalance)
-        : accountNumber(accNum), accountHolderName(name) {
+    BankAccount(int accNum, const string &name, double initialBalance)
+        : accountNumber(accNum), accountHolderName(name)
+    {
         balance = (initialBalance >= 0) ? initialBalance : 0.0;
     }
 
     // Data abstraction: users interact through simple public methods
     // without needing to know how balance validation or updates are implemented
-    void deposit(double amount) {
-        if (amount > 0) {
+    void deposit(double amount)
+    {
+        if (amount > 0)
+        {
             balance += amount;
             cout << "Deposited: $" << fixed << setprecision(2) << amount << "\n";
-        } else {
+        }
+        else
+        {
             cout << "Invalid deposit amount.\n";
         }
     }
 
-    void withdraw(double amount) {
-        if (amount <= 0) {
+    void withdraw(double amount)
+    {
+        if (amount <= 0)
+        {
             cout << "Invalid withdrawal amount.\n";
-        } else if (amount > balance) {
+        }
+        else if (amount > balance)
+        {
             cout << "Insufficient funds. Withdrawal denied.\n";
-        } else {
+        }
+        else
+        {
             balance -= amount;
             cout << "Withdrawn: $" << fixed << setprecision(2) << amount << "\n";
         }
     }
 
-    void display() const {
+    void display() const
+    {
         cout << "\n--- Account Details ---\n";
         cout << "Account Number : " << accountNumber << "\n";
         cout << "Account Holder : " << accountHolderName << "\n";
@@ -49,7 +62,8 @@ public:
     }
 };
 
-int main() {
+int main()
+{
     BankAccount account(1001, "Aarav Sharma", 500.00);
 
     // Direct access like account.balance = -1000; causes a compiler error.
